@@ -1,5 +1,15 @@
 # 【2.5G 光猫】GPON(XPON ONT)
 
+> **作者声明**
+>
+> 本仓库是该开源硬件项目的 GitHub 文档仓库,完整 EDA 工程文件托管在[嘉立创开源硬件平台](https://oshwhub.com/ssj1322320585/25g-light-cat)。
+> 项目本着分享精神开源,仅供学习交流与硬件参考;若你参考本设计、修改或进行二次开发,请在你的项目说明中附上以下原始链接,尊重原作者劳动成果:
+>
+> - 原始 GitHub 仓库:<https://github.com/shesongjiang/2.5g-gpon-ont>
+> - 立创开源项目:<https://oshwhub.com/ssj1322320585/25g-light-cat>
+>
+> 如有疑问、交流或合作意向,请联系作者邮箱:1322320585@qq.com
+
 > **立创开源平台项目地址(含完整 EDA 工程、附件资料):**
 > <https://oshwhub.com/ssj1322320585/25g-light-cat>
 
@@ -14,12 +24,12 @@
 
 ## 亮机与细节图片
 
-![](https://image.lceda.cn/oshwhub/9d13b5f3b48846f09a16f7c0dfcc3ceb.jpg)
-![](https://image.lceda.cn/oshwhub/3a9c302c3b124cc68e9ecd62046a169a.png)
-![](https://image.lceda.cn/oshwhub/debfc7cc5fd848f49eadda8860372559.jpg)
-![](https://image.lceda.cn/oshwhub/08f5ff2f9c5e4efb8c9a9d3c0bdd969d.jpg)
-![](https://image.lceda.cn/oshwhub/9f3bb575804f4d528c9fb5f4464acf6b.jpg)
-![](https://image.lceda.cn/oshwhub/c9385865e6ff430dbbc53ae9327353d8.png)
+![](images/9d13b5f3b48846f09a16f7c0dfcc3ceb.jpg)
+![](images/3a9c302c3b124cc68e9ecd62046a169a.png)
+![](images/debfc7cc5fd848f49eadda8860372559.jpg)
+![](images/08f5ff2f9c5e4efb8c9a9d3c0bdd969d.jpg)
+![](images/9f3bb575804f4d528c9fb5f4464acf6b.jpg)
+![](images/c9385865e6ff430dbbc53ae9327353d8.png)
 
 ## 项目参数
 
@@ -67,7 +77,7 @@
 - BOSA:GPON
 - 存储:SPI NOR Flash
 
-![](https://image.lceda.cn/oshwhub/97ccc0c5d18f4f978315a4e387185492.png)
+![](images/97ccc0c5d18f4f978315a4e387185492.png)
 
 ### 电源树
 
@@ -77,22 +87,22 @@
 - CPU 1.05V / 1.8V 由 CPU 内部 DC-DC 和 LDO 提供
 - 2.5G PHY 0.9V 由 RT7294CGJ6F 提供
 
-![](https://image.lceda.cn/oshwhub/e3e28b77a2674e4daa5b8393e620bc4a.png)
+![](images/e3e28b77a2674e4daa5b8393e620bc4a.png)
 
 ### DC 输入电路
 
 两种输入方式:TYPE-C 输入(PD 诱骗芯片输出 12V)或 DC 头输入 12V 适配器(PD 诱骗芯片已 NC;9V 输入也可以,但需调整 VREF 电阻,见 ONU 掉电检测电路)。
 
-![](https://image.lceda.cn/oshwhub/3f641962f8c746ada85f8fc94d21d130.png)
-![](https://image.lceda.cn/oshwhub/2426b6d6af7f46d4ab3c1172f06e20bb.png)
+![](images/3f641962f8c746ada85f8fc94d21d130.png)
+![](images/2426b6d6af7f46d4ab3c1172f06e20bb.png)
 
 ### DC-DC 电路
 
 - RT7294CGJ6F 将 12V 降压至 0.95V 给 2.5G PHY(FB 0.6V:0.6×(1+34/58)=0.95V)
 - RT7294CGJ6F 将 12V 降压至 3.3V 给 RTL9601D(0.6×(1+100/22.1)=3.32V)
 
-![](https://image.lceda.cn/oshwhub/49017cf0086d41a2be70302bc8cff822.png)
-![](https://image.lceda.cn/oshwhub/c16d6f3252fe468c9757925a7e7244d5.png)
+![](images/49017cf0086d41a2be70302bc8cff822.png)
+![](images/c16d6f3252fe468c9757925a7e7244d5.png)
 
 ### RTL9601D 主控与配置
 
@@ -102,8 +112,8 @@
 2. 内部 DC 输出:使用选 1,不使用选 0
 3. SPI 地址位:选择浮空
 
-![](https://image.lceda.cn/oshwhub/64641a33fbb04cb9b96df86bf150e050.png)
-![](https://image.lceda.cn/oshwhub/1a23da1139cc4e5a9846f70646f389ca.png)
+![](images/64641a33fbb04cb9b96df86bf150e050.png)
+![](images/1a23da1139cc4e5a9846f70646f389ca.png)
 
 ### ONU 掉电检测 / 复位 / 串口 / 指示灯 / Flash
 
@@ -113,11 +123,11 @@
 - 指示灯:电源、PON_LINK、1G 网口链接、LOS、2.5G 网口链接
 - Flash:普通 SOP8 Nor Flash,WP 接上拉
 
-![](https://image.lceda.cn/oshwhub/a65b4ce8b8c54d4da34279e1eebfb87e.png)
-![](https://image.lceda.cn/oshwhub/72d98a2795a841ac9d28a2a43ed99bcd.png)
-![](https://image.lceda.cn/oshwhub/f1c761d0852447a3b2373f7b994cbb67.png)
-![](https://image.lceda.cn/oshwhub/976d4e739d9b41e6a8072b705883218a.png)
-![](https://image.lceda.cn/oshwhub/863414e7ac3b463eb701fba5faeb85ec.png)
+![](images/a65b4ce8b8c54d4da34279e1eebfb87e.png)
+![](images/72d98a2795a841ac9d28a2a43ed99bcd.png)
+![](images/f1c761d0852447a3b2373f7b994cbb67.png)
+![](images/976d4e739d9b41e6a8072b705883218a.png)
+![](images/863414e7ac3b463eb701fba5faeb85ec.png)
 
 ### BOB 电路
 
@@ -128,35 +138,35 @@ GN25L95 是低成本组合式突发模式激光器驱动器和限幅放大器,�
 - GPON 眼图介绍:<http://www.ictest8.com/a/Principle/2023/08/XGPON.html>
 - BOSA 器件介绍:<https://blog.csdn.net/m0_46139529/article/details/119216690>
 
-![](https://image.lceda.cn/oshwhub/c71c995b16974b279a6158110dad523b.png)
+![](images/c71c995b16974b279a6158110dad523b.png)
 
 ### 网口电路
 
 使用分离式变压器方案,成本较低。分离式变压器介绍:<https://blog.csdn.net/weixin_44568912/article/details/133758881>
 
-![](https://image.lceda.cn/oshwhub/52a4d5d372884906a96763555e1fa0d8.png)
+![](images/52a4d5d372884906a96763555e1fa0d8.png)
 
 ### 2.5G PHY 电路
 
 Realtek RTL8221B(I)-VM-CG:高度集成的以太网 PHY 收发器,兼容 10BASE-Te / 100BASE-TX / 1000BASE-T / 2.5GBASE-T,与 IEEE 802.3 标准和 NBASE-T Alliance PHY 完全兼容;MAC 与 PHY 之间通过 SERDES 接口(SGMII / HiSGMII / 2500Base-X)传输。
 
-![](https://image.lceda.cn/oshwhub/a25a2679e58242bfb8d648a976e75078.png)
-![](https://image.lceda.cn/oshwhub/4fac7eb7d1c242d696930c9463e70291.png)
+![](images/a25a2679e58242bfb8d648a976e75078.png)
+![](images/4fac7eb7d1c242d696930c9463e70291.png)
 
 ## PCB 设计
 
 4 层板设计(顶层、GND 层、电源层、底层),体积更小。做了阻抗设计,使用立创阻抗计算机计算,叠层使用 JLC04161H-3313 阻抗,网口和 HSGMII 使用 100Ω 阻抗(不做阻抗也可以用)。
 
-![](https://image.lceda.cn/oshwhub/88402631475244f1b808899fae43ad1e.png)
-![](https://image.lceda.cn/oshwhub/8202b12ec7694c06b878f8e008fba907.png)
-![](https://image.lceda.cn/oshwhub/068d3af13e62439c946541bf875d67bc.png)
-![](https://image.lceda.cn/oshwhub/4e0a6373563e41d28c169d11f35b8cd8.png)
-![](https://image.lceda.cn/oshwhub/ae50bbd9e8b243ee95009848f9242180.png)
+![](images/88402631475244f1b808899fae43ad1e.png)
+![](images/8202b12ec7694c06b878f8e008fba907.png)
+![](images/068d3af13e62439c946541bf875d67bc.png)
+![](images/4e0a6373563e41d28c169d11f35b8cd8.png)
+![](images/ae50bbd9e8b243ee95009848f9242180.png)
 
 ## 外壳部分
 
-![](https://image.lceda.cn/oshwhub/522df04020914533b648a4b1af2c6e28.png)
-![](https://image.lceda.cn/oshwhub/aa7f474aad774de08db603b575b0b48f.png)
+![](images/522df04020914533b648a4b1af2c6e28.png)
+![](images/aa7f474aad774de08db603b575b0b48f.png)
 
 ## 固件地址
 
@@ -168,10 +178,10 @@ Realtek RTL8221B(I)-VM-CG:高度集成的以太网 PHY 收发器,兼容 10BASE-T
 
 使用 CH341 编程器直接烧录:选择固件 → 选择芯片型号(此处使用 PY25Q32H,可用其他厂家 25Q32 系列)→ 点击编程等待完成。
 
-![](https://image.lceda.cn/oshwhub/739fce3fcfd04cda9308de5cedc80792.png)
-![](https://image.lceda.cn/oshwhub/7ef45fcfce33410792e376e703bafdd2.png)
-![](https://image.lceda.cn/oshwhub/03c288fb670e42ceac6a071902956dd6.png)
-![](https://image.lceda.cn/oshwhub/349d257dab724a489339880607f4e807.png)
+![](images/739fce3fcfd04cda9308de5cedc80792.png)
+![](images/7ef45fcfce33410792e376e703bafdd2.png)
+![](images/03c288fb670e42ceac6a071902956dd6.png)
+![](images/349d257dab724a489339880607f4e807.png)
 
 ## 软件使用介绍
 
@@ -206,7 +216,7 @@ gpon set force prbs23
 
 实测外网速度(使用千兆交换机,只能跑到千兆上限):
 
-![](https://image.lceda.cn/oshwhub/3a9c302c3b124cc68e9ecd62046a169a.png)
+![](images/3a9c302c3b124cc68e9ecd62046a169a.png)
 
 ## 工程文件
 
